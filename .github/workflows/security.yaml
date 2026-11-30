@@ -14,6 +14,7 @@ jobs:
     name: Scan for secrets
     runs-on: ubuntu-latest
     steps:
+      -  env: GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Check out full history
         uses: actions/checkout@v4
         with:
