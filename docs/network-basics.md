@@ -46,7 +46,7 @@
 
 ## 4. Communication
 
-### Q8. 브라우저에 [https://example.com](https://example.com)을 입력하면 어떤 일이 발생하는가?
+### Q8. 브라우저에 https://example.com을 입력하면 어떤 일이 발생하는가?
 
 - 예시 답안 :
 
