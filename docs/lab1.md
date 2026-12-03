@@ -1,4 +1,4 @@
-## Lab 1 - Check Local IP
+# Lab 1 - Check Local IP
 
 `ipconfig` 을 command에 치면 내 ipv4가 나온다.
 
