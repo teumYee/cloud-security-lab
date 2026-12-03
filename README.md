@@ -26,17 +26,19 @@
 - [ ] Vulnerable Web Application
 - [ ] Security Testing
 
-## AWS Security Bulletin Issue Bot
+## AWS Security Bulletin Discussion Digest
 
 GitHub Actions checks the official AWS Security Bulletins RSS feed every six
-hours and creates a GitHub Issue for each new bulletin from the last seven days.
-It checks existing issues by source URL to avoid duplicates.
+hours and adds new bulletins to one daily GitHub Discussion. It checks existing
+Discussions and Issues by source URL to avoid reposting alerts.
 
-The workflow needs the repository's `GITHUB_TOKEN` with Issues write access. The
-token is provided automatically by GitHub Actions; no webhook URL or extra
-secret is required. You can run it immediately from **Actions > AWS Security
-Bulletin Issues > Run workflow**.
+Enable Discussions in the repository settings and keep a `general` category
+available. The workflow uses the automatically provided `GITHUB_TOKEN` with
+`discussions: write` and `issues: read` permissions. No webhook URL or extra
+secret is required. Run it from **Actions > AWS Security Bulletin Discussion
+Digest > Run workflow**.
 
-The first run may create issues for bulletins published in the previous seven
-days. Each issue includes the feed summary and a link to the AWS source. Review
-the original bulletin for affected services and remediation details.
+The first run skips bulletins already posted as Issues. Each daily Discussion
+contains new bulletin summaries and source links; review the AWS notice for
+affected services and remediation details. Existing Issues are left unchanged;
+the workflow does not migrate or close them.
