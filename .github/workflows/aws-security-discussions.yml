@@ -1,4 +1,4 @@
-name: AWS Security Bulletin Issues
+name: AWS Security Bulletin Discussion Digest
 
 on:
   schedule:
@@ -7,21 +7,23 @@ on:
 
 permissions:
   contents: read
-  issues: write
+  discussions: write
+  issues: read
 
 jobs:
   collect:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
-      - name: Create issues for recent AWS security bulletins
+      - name: Publish daily AWS security bulletin digest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/aws_security_issue_bot.py
+          DISCUSSION_CATEGORY_SLUG: general
+        run: python scripts/aws_security_discussion_bot.py
