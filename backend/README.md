@@ -57,7 +57,7 @@ Vite가 /api 요청을 로컬 Django 서버에 전달합니다.
 .\.venv\Scripts\python.exe manage.py createsuperuser
 ```
 
-관리자 페이지는 http://127.0.0.1:8000/admin/ 입니다.
+관리자 페이지는 <http://127.0.0.1:8000/admin/> 입니다.
 
 ## 범위
 
