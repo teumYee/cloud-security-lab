@@ -1,0 +1,123 @@
+{
+  "templates": [
+    {
+      "name": "VPC Fundamentals",
+      "description": "퍼블릭·프라이빗 서브넷과 네트워크 접근 제어",
+      "resources": 4
+    },
+    {
+      "name": "Web / DB Architecture",
+      "description": "웹 서버와 데이터베이스를 분리한 기본 구성",
+      "resources": 6
+    },
+    {
+      "name": "IAM & Logging",
+      "description": "IAM 최소 권한과 감사 로그 점검",
+      "resources": 3
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "net",
+      "name": "Network Exposure",
+      "category": "NETWORK",
+      "description": "격리된 실습망의 공개 범위와 네트워크 접근 정책을 검토합니다.",
+      "level": "Beginner",
+      "duration": "15 min",
+      "checks": [
+        "퍼블릭 / 프라이빗 서브넷 구분",
+        "보안 그룹 접근 범위 점검",
+        "격리 정책 검증"
+      ]
+    },
+    {
+      "id": "iam",
+      "name": "IAM Policy Review",
+      "category": "IDENTITY",
+      "description": "실습용 IAM 역할과 정책을 검토하고 최소 권한 원칙을 확인합니다.",
+      "level": "Intermediate",
+      "duration": "20 min",
+      "checks": [
+        "역할별 권한 범위 검토",
+        "불필요한 권한 식별",
+        "최소 권한 개선안 정리"
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Web / DB Security",
+      "category": "APPLICATION",
+      "description": "웹·DB 계층의 접근 제어 및 데이터 보호 구성을 검토합니다.",
+      "level": "Intermediate",
+      "duration": "25 min",
+      "checks": [
+        "계층 간 접근 제어 확인",
+        "데이터베이스 격리 확인",
+        "보안 설정 검토"
+      ]
+    },
+    {
+      "id": "logs",
+      "name": "Audit Log Analysis",
+      "category": "MONITORING",
+      "description": "샘플 감사 이벤트를 확인하고 보안 모니터링 범위를 점검합니다.",
+      "level": "Beginner",
+      "duration": "15 min",
+      "checks": [
+        "감사 로그 수집 여부",
+        "샘플 이벤트 검토",
+        "기록 보존 정책 확인"
+      ]
+    }
+  ],
+  "findingsByScenario": {
+    "net": [
+      {
+        "id": "NET-01",
+        "title": "과도한 인바운드 접근 범위",
+        "resource": "sg-web-demo",
+        "severity": "High",
+        "description": "예시 보안 그룹에 필요 범위보다 넓은 접근 규칙이 설정되어 있습니다.",
+        "recommendation": "승인된 출발지와 서비스 포트만 허용하도록 규칙을 검토하세요."
+      },
+      {
+        "id": "NET-02",
+        "title": "네트워크 로그 수집 미설정",
+        "resource": "vpc-demo",
+        "severity": "Medium",
+        "description": "샘플 환경의 네트워크 흐름 기록 설정이 비활성화되어 있습니다.",
+        "recommendation": "VPC Flow Logs 수집 및 보존 정책을 검토하세요."
+      }
+    ],
+    "iam": [
+      {
+        "id": "IAM-01",
+        "title": "권한 범위 검토 필요",
+        "resource": "lab-role-demo",
+        "severity": "High",
+        "description": "예시 역할에 업무 범위보다 넓은 권한이 표시되어 있습니다.",
+        "recommendation": "필요한 작업과 리소스에 한정한 정책을 적용하세요."
+      }
+    ],
+    "web": [
+      {
+        "id": "WEB-01",
+        "title": "DB 접근 정책 검토 필요",
+        "resource": "db-demo",
+        "severity": "Medium",
+        "description": "예시 환경에서 DB 접근 정책의 범위 확인이 필요합니다.",
+        "recommendation": "허용된 애플리케이션 계층만 DB에 접근하도록 검토하세요."
+      }
+    ],
+    "logs": [
+      {
+        "id": "LOG-01",
+        "title": "로그 보존 기간 검토",
+        "resource": "audit-demo",
+        "severity": "Low",
+        "description": "예시 로그의 보존 기간이 정의되지 않았습니다.",
+        "recommendation": "실습 목표와 보안 요구사항에 맞는 보존 정책을 설정하세요."
+      }
+    ]
+  }
+}

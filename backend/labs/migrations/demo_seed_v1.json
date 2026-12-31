@@ -1,0 +1,50 @@
+{
+  "initialLabs": [
+    {
+      "id": "lab-001",
+      "name": "Web / DB Sandbox",
+      "template": "Web / DB Architecture",
+      "region": "ap-northeast-2",
+      "status": "Ready",
+      "resources": 6,
+      "createdAt": "2026-12-30"
+    },
+    {
+      "id": "lab-002",
+      "name": "VPC isolation test",
+      "template": "VPC Fundamentals",
+      "region": "ap-northeast-2",
+      "status": "Stopped",
+      "resources": 4,
+      "createdAt": "2026-12-29"
+    }
+  ],
+  "initialRuns": [
+    {
+      "id": "run-001",
+      "labId": "lab-001",
+      "labName": "Web / DB Sandbox",
+      "scenarioId": "net",
+      "scenarioName": "Network Exposure",
+      "date": "2026-12-30",
+      "findings": [
+        {
+          "id": "NET-01",
+          "title": "과도한 인바운드 접근 범위",
+          "resource": "sg-web-demo",
+          "severity": "High",
+          "description": "예시 보안 그룹에 필요 범위보다 넓은 접근 규칙이 설정되어 있습니다.",
+          "recommendation": "승인된 출발지와 서비스 포트만 허용하도록 규칙을 검토하세요."
+        },
+        {
+          "id": "NET-02",
+          "title": "네트워크 로그 수집 미설정",
+          "resource": "vpc-demo",
+          "severity": "Medium",
+          "description": "샘플 환경의 네트워크 흐름 기록 설정이 비활성화되어 있습니다.",
+          "recommendation": "VPC Flow Logs 수집 및 보존 정책을 검토하세요."
+        }
+      ]
+    }
+  ]
+}

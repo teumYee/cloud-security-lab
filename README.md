@@ -42,3 +42,10 @@ The first run skips bulletins already posted as Issues. Each daily Discussion
 contains new bulletin summaries and source links; review the AWS notice for
 affected services and remediation details. Existing Issues are left unchanged;
 the workflow does not migrate or close them.
+
+## Lab Portal
+
+- [React frontend](frontend/README.md)
+- [Django backend](backend/README.md)
+
+The portal uses simulated lab data and a local SQLite database.
